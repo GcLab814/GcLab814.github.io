@@ -146,7 +146,14 @@ def find_ig_user_id(token):
 def fetch(token):
     fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp"
     if is_fb_token(token):
-        data = api(f"{find_ig_user_id(token)}/media", token, base=FB_API, fields=fields, limit=30)
+        try:
+            data = api(f"{find_ig_user_id(token)}/media", token, base=FB_API, fields=fields, limit=30)
+        except SystemExit as first_error:  # IG_USER_ID wrong? look the account up from the token instead
+            if not os.environ.get("IG_USER_ID"):
+                raise
+            print(f"IG_USER_ID did not work ({first_error}); looking the account up automatically.")
+            os.environ.pop("IG_USER_ID")
+            data = api(f"{find_ig_user_id(token)}/media", token, base=FB_API, fields=fields, limit=30)
     else:
         data = api("me/media", token, fields=fields, limit=30)
     items = []

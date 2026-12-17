@@ -101,6 +101,10 @@ def nice_title(caption):
     if letters and sum(c.isupper() for c in letters) / len(letters) > 0.7:  # SHOUTY caption -> Title Case
         words = []
         for w in first.split(" "):
+            if "-" in w.strip("-") and len(w) > 3:  # e.g. PRE-LCI -> Pre-LCI
+                parts = w.split("-")
+                words.append("-".join(p.upper() if p.upper() in KEEP_UPPER or re.search(r"\d", p) else p[:1].upper() + p[1:].lower() for p in parts))
+                continue
             bare = re.sub(r"[^A-Za-z0-9]", "", w).upper()
             if bare in SPECIAL:
                 words.append(SPECIAL[bare])

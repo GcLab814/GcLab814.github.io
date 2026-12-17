@@ -486,3 +486,7 @@ a.shot { display: block; color: var(--text); }
 .shot .shot-play { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(2,7,16,.7); color: var(--accent-2); font-size: .7rem; border: 1px solid rgba(217,169,79,.4); }
 a.shot:hover { border-color: rgba(217,169,79,.5); }
+
+/* readable titles over reel covers that have their own text */
+.shot .shot-cap { background: rgba(2,7,16,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 10px 14px 11px; border-top: 1px solid rgba(217,169,79,.25); }
+

@@ -135,12 +135,26 @@ def find_ig_user_id(token):
     """For Facebook-style tokens: IG_USER_ID env, else look it up through the connected Facebook Page."""
     if os.environ.get("IG_USER_ID", "").strip():
         return os.environ["IG_USER_ID"].strip()
-    pages = api("me/accounts", token, base=FB_API, fields="instagram_business_account{id,username}")
-    for p in pages.get("data", []):
-        acct = p.get("instagram_business_account")
-        if acct and acct.get("id"):
-            return acct["id"]
-    raise SystemExit("Could not find the Instagram account ID: add an IG_USER_ID secret.")
+    # 1) the token itself lists the Instagram accounts it was granted (granular scopes)
+    try:
+        dbg = api("debug_token", token, base=FB_API, input_token=token).get("data", {})
+        for scope in dbg.get("granular_scopes", []):
+            if scope.get("scope", "").startswith("instagram") and scope.get("target_ids"):
+                print("Instagram account found from token permissions.")
+                return scope["target_ids"][0]
+    except SystemExit as e:
+        print(f"debug_token lookup failed: {e}")
+    # 2) Instagram accounts linked to Facebook Pages the token can see
+    try:
+        pages = api("me/accounts", token, base=FB_API, fields="instagram_business_account{id,username}")
+        for p in pages.get("data", []):
+            acct = p.get("instagram_business_account")
+            if acct and acct.get("id"):
+                print("Instagram account found through a Facebook Page.")
+                return acct["id"]
+    except SystemExit as e:
+        print(f"Page lookup failed: {e}")
+    raise SystemExit("Could not find the Instagram account ID for this token.")
 
 
 def fetch(token):

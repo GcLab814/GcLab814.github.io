@@ -30,6 +30,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           if [ -z "$IG_TOKEN" ]; then echo "No IG_TOKEN secret yet - keeping the current gallery."; exit 0; fi
           pip install --quiet pillow

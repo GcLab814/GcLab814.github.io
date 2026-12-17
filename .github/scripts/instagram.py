@@ -36,16 +36,24 @@ KEEP_UPPER = {"BMW", "MINI", "UK", "LCI", "FRM", "FEM", "BDC", "BDC2", "BDC3", "
               "CAS", "KM", "MPH", "LED", "M", "XDRIVE", "ISTA", "ESYS", "AA", "RDC", "KOMBI", "CAN", "ENET"}
 
 
+FB_API = "https://graph.facebook.com/v23.0"
+
+
+def is_fb_token(token):
+    """Unified login / system-user tokens (start with EAA) use graph.facebook.com and never expire."""
+    return token.startswith("EAA")
+
+
 def http_get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "gc-lab-site-updater"})
     with urllib.request.urlopen(req, timeout=40) as r:
         return r.read()
 
 
-def api(path, token, **params):
+def api(path, token, base=API, **params):
     params["access_token"] = token
     try:
-        return json.loads(http_get(f"{API}/{path}?{urllib.parse.urlencode(params)}"))
+        return json.loads(http_get(f"{base}/{path}?{urllib.parse.urlencode(params)}"))
     except urllib.error.HTTPError as e:  # never echo the URL: it contains the token
         detail = e.read().decode("utf-8", "replace")
         detail = re.sub(r"access_token=[^&\s\"]+", "access_token=***", detail)
@@ -123,8 +131,24 @@ def save_image(url, path):
             f.write(raw)
 
 
+def find_ig_user_id(token):
+    """For Facebook-style tokens: IG_USER_ID env, else look it up through the connected Facebook Page."""
+    if os.environ.get("IG_USER_ID", "").strip():
+        return os.environ["IG_USER_ID"].strip()
+    pages = api("me/accounts", token, base=FB_API, fields="instagram_business_account{id,username}")
+    for p in pages.get("data", []):
+        acct = p.get("instagram_business_account")
+        if acct and acct.get("id"):
+            return acct["id"]
+    raise SystemExit("Could not find the Instagram account ID: add an IG_USER_ID secret.")
+
+
 def fetch(token):
-    data = api("me/media", token, fields="id,caption,media_type,media_url,thumbnail_url,permalink,timestamp", limit=30)
+    fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp"
+    if is_fb_token(token):
+        data = api(f"{find_ig_user_id(token)}/media", token, base=FB_API, fields=fields, limit=30)
+    else:
+        data = api("me/media", token, fields=fields, limit=30)
     items = []
     for m in data.get("data", []):
         img = m.get("thumbnail_url") if m.get("media_type") == "VIDEO" else m.get("media_url")
@@ -160,6 +184,9 @@ def fetch(token):
 
 def refresh_token(token):
     """Extend the 60-day token and store the new one as the IG_TOKEN secret (needs GH_PAT)."""
+    if is_fb_token(token):
+        print("System-user token: never expires, no refresh needed.")
+        return
     pat, repo = os.environ.get("GH_PAT"), os.environ.get("GITHUB_REPOSITORY")
     if not pat or not repo:
         print("GH_PAT not set: token not refreshed (it lasts 60 days from creation).")

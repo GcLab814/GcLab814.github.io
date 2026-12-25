@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gc-lab.uk/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
-  <url><loc>https://gc-lab.uk/services</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://gc-lab.uk/remote-coding</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/services</loc><lastmod>2026-12-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gc-lab.uk/remote-coding</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://gc-lab.uk/reviews</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://gc-lab.uk/faq</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gc-lab.uk/faq</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://gc-lab.uk/contact</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://gc-lab.uk/checklist</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
   <url><loc>https://gc-lab.uk/privacy</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
   <url><loc>https://gc-lab.uk/terms</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
   <url><loc>https://gc-lab.uk/cookies</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-carplay-android-auto</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-coding</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-region-change</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-key-programming</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-frm-repair</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-dme-fem-cloning</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-head-unit-repair</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gc-lab.uk/bmw-diagnostics</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
 </urlset>

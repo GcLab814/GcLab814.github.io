@@ -490,3 +490,8 @@ a.shot:hover { border-color: rgba(217,169,79,.5); }
 /* readable titles over reel covers that have their own text */
 .shot .shot-cap { background: rgba(2,7,16,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 10px 14px 11px; border-top: 1px solid rgba(217,169,79,.25); }
 
+/* Service card links (details + enquire) */
+.svc-links { display: inline-flex; align-items: center; gap: 14px; flex-wrap: nowrap; white-space: nowrap; }
+.svc-foot small { min-width: 0; }
+/* Related services row on service pages */
+.related-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
